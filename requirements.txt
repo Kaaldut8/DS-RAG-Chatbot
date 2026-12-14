@@ -1,6 +1,5 @@
 langchain
-langchain-openai
-langchain-ollama
+langchain-google-genai
 langsmith
 langchain-text-splitters
 langchain-chroma

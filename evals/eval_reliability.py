@@ -28,10 +28,10 @@ load_dotenv()
 # 2. CONFIG
 # ============================================================
 QUESTIONS = [
-    "What is the difference between Ridge and Lasso regression?",
-    "How does a Support Vector Machine handle classification and regression?",
-    "What is the purpose of feature selection in scikit-learn?",
-    "How does cross-validation help in model selection?",
+    "What is the difference between a masked language model and an autoregressive language model?",
+    "Explain how representation learning uses a latent space in generative modeling.",
+    "How does self-attention in a Transformer encoder improve upon older RNN attention?",
+    "What is the difference between anomaly detection and novelty detection?",
 ]
 
 REPEATS = 5

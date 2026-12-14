@@ -17,22 +17,16 @@ import os
 from dotenv import load_dotenv
 
 from deepeval import evaluate
-from deepeval.models import OpenAIModel
-from deepeval.evaluate import AsyncConfig
+from deepeval.models import GeminiModel
 from deepeval.test_case import LLMTestCase
 from deepeval.metrics import FaithfulnessMetric, AnswerRelevancyMetric
 
 load_dotenv()
 
 GOLDEN_PATH = "goldens/faithfulness_dataset.json"
-JUDGE_MODEL = OpenAIModel(model="openai/gpt-oss-120b",
-                          base_url="https://www.zerolimitai.com/api/v1",
-                          api_key=os.getenv("ZEROLIMIT_API_KEY"),
+JUDGE_MODEL = GeminiModel(model="gemini-3.5-flash-lite",
+                          api_key=os.getenv("GEMINI_API_KEY"),
                           temperature=0)
-# JUDGE_MODEL = OpenAIModel(model="nvidia/nemotron-3-super-120b-a12b",
-#                           base_url="https://integrate.api.nvidia.com/v1",
-#                           api_key=os.getenv("NVIDIA_API_KEY"),
-#                           temperature=0)
 THRESHOLD = 0.7
 
 from src.generator import generate
@@ -74,7 +68,7 @@ def run():
     ]
 
     # 4. EVALUATE --- runs the metrics on every case, prints a report
-    result = evaluate(test_cases=test_cases, metrics=metrics, async_config=AsyncConfig(max_concurrent=2))
+    result = evaluate(test_cases=test_cases, metrics=metrics)
     return summarize_by_metric(result)
 
 

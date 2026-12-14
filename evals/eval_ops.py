@@ -59,10 +59,10 @@ measured_chain = prompt | llm
 # these should be segmented (simple / medium / complex) so the numbers reflect
 # the traffic you actually get, not just easy questions.
 QUESTIONS = [
-    "What is the difference between Ridge and Lasso regression?",
-    "How does a Support Vector Machine handle classification and regression?",
-    "What is the purpose of feature selection in scikit-learn?",
-    "How does cross-validation help in model selection?",
+    "What is the difference between a masked language model and an autoregressive language model?",
+    "Explain how representation learning uses a latent space in generative modeling.",
+    "How does self-attention in a Transformer encoder improve upon older RNN attention?",
+    "What is the difference between anomaly detection and novelty detection?",
 ]
 
 
@@ -275,9 +275,9 @@ COST_REPEATS = 3          # cost is stable, so fewer repeats needed than latency
 # Pricing: gpt-4o-mini, USD per 1M tokens (verified Aug 2026). Prices change --
 # keep them here as constants, never buried in code, and re-check the provider's
 # pricing page before trusting a budget.
-PRICE_INPUT_PER_1M        = 0.15    # cache-miss input
-PRICE_CACHED_INPUT_PER_1M = 0.075   # cached (repeated prefix) input -- half price
-PRICE_OUTPUT_PER_1M       = 0.60    # output (4x input -- long answers dominate)
+PRICE_INPUT_PER_1M        = 0.30    # cache-miss input
+PRICE_CACHED_INPUT_PER_1M = 0.03   # cached (repeated prefix) input -- half price
+PRICE_OUTPUT_PER_1M       = 2.50    # output (4x input -- long answers dominate)
 
 # Business projection knobs (set these to YOUR reality).
 QUERIES_PER_DAY = 2000              # expected doubt-solver traffic
@@ -342,7 +342,7 @@ def cost_report(rows):
     out_share = 100 * avg_cost_out / avg_cost if avg_cost else 0
 
     print("\n" + "=" * 70)
-    print(f"COST  (gpt-4o-mini @ ${PRICE_INPUT_PER_1M}/${PRICE_OUTPUT_PER_1M} per 1M in/out)")
+    print(f"COST  (gemini-3.5-flash-lite @ ${PRICE_INPUT_PER_1M}/${PRICE_OUTPUT_PER_1M} per 1M in/out)")
     print("=" * 70)
     print(f"samples                : {n}")
     print(f"avg input tokens       : {avg_in:8.0f}   ({avg_cached:.0f} cached)")

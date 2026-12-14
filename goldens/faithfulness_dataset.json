@@ -1,92 +1,159 @@
 [
   {
-      "id": "f01",
-      "query": "Why is it recommended to scale data when using Support Vector Machines?",
-      "ideal_context": ["Support Vector Machine algorithms are not scale invariant, so it is highly recommended to scale your data. For example, scale each attribute on the input vector X to [0,1] or [-1,+1], or standardize it to have mean 0 and variance 1. The same scaling must be applied to the test vector to obtain meaningful results."],
-      "source": "https://scikit-learn.org/stable/modules/svm.html"
+    "id": "f001",
+    "query": "why do language models use tokens as their basic unit instead of words or characters?",
+    "ideal_context": [
+      "The basic unit of a language model is token. A token can be a character, a word, or a part of a word (like -tion), depending on the model. For example, GPT-4, a model behind ChatGPT, breaks the phrase “I can’t wait to build AI applications” into nine tokens, as shown in Figure 1-1. Note that in this example, the word “can’t” is broken into two tokens, can and ’t.",
+      "Why do language models use token as their unit instead of word or character? There are three main reasons:\n1. Compared to characters, tokens allow the model to break words into meaningful components. For example, “cooking” can be broken into “cook” and “ing”, with both components carrying some meaning of the original word.\n2. Because there are fewer unique tokens than unique words, this reduces the model’s vocabulary size, making the model more efficient (as discussed in Chapter 2).\n3. Tokens also help the model process unknown words. For instance, a made-up word like “chatgpting” could be split into “chatgpt” and “ing”, helping the model understand its structure. Tokens balance having fewer units than words while retaining more meaning than individual characters."
+    ],
+    "source_books": [
+      "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Chapter 1, Pages 3-4)"
+    ]
   },
   {
-      "id": "f02",
-      "query": "Why can decision trees overfit, and how can this be prevented?",
-      "ideal_context": ["Decision-tree learners can create over-complex trees that do not generalize the data well. This is called overfitting. Mechanisms such as pruning, setting the minimum number of samples required at a leaf node or setting the maximum depth of the tree are necessary to avoid this problem."],
-      "source": "https://scikit-learn.org/stable/modules/tree.html"
+    "id": "f002",
+    "query": "what is the difference between a masked language model and an autoregressive language model?",
+    "ideal_context": [
+      "There are two main types of language models: masked language models and autoregressive language models. They differ based on what information they can use to predict a token:\nMasked language model\nA masked language model is trained to predict missing tokens anywhere in a sequence, using the context from both before and after the missing tokens. In essence, a masked language model is trained to be able to fill in the blank. For example, given the context, “My favorite __ is blue”, a masked language model should predict that the blank is likely “color”. A well-known example of a masked language model is bidirectional encoder representations from transformers, or BERT (Devlin et al., 2018).",
+      "Autoregressive language model\nAn autoregressive language model is trained to predict the next token in a sequence, using only the preceding tokens. It predicts what comes next in “My favorite color is __.” An autoregressive model can continually generate one token after another. Today, autoregressive language models are the models of choice for text generation, and for this reason, they are much more popular than masked language models."
+    ],
+    "source_books": [
+      "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Chapter 1, Pages 4-5)"
+    ]
   },
   {
-      "id": "f03",
-      "query": "How does a random forest reduce the variance of individual decision trees?",
-      "ideal_context": ["In random forests, each tree is built from a sample drawn with replacement from the training set, and a random subset of features is considered at each split. These two sources of randomness decrease the variance of the forest estimator. Individual decision trees typically exhibit high variance and tend to overfit, while averaging the predictions of diverse trees allows some errors to cancel out."],
-      "source": "https://scikit-learn.org/stable/modules/ensemble.html"
+    "id": "f003",
+    "query": "how does self-supervision solve the data labeling bottleneck for large language models?",
+    "ideal_context": [
+      "A drawback of supervision is that data labeling is expensive and time-consuming. If it costs 5 cents for one person to label one image, it’d cost $50,000 to label a million images for ImageNet. If you want two different people to label each image—so that you could cross-check label quality—it’d cost twice as much. Because the world contains vastly more than 1,000 objects, to expand models’ capabilities to work with more objects, you’d need to add labels of more categories. To scale up to 1 million categories, the labeling cost alone would increase to $50 million.",
+      "Self-supervision helps overcome the data labeling bottleneck. In self-supervision, instead of requiring explicit labels, the model can infer labels from the input data. Language modeling is self-supervised because each input sequence provides both the labels (tokens to be predicted) and the contexts the model can use to predict these labels. For example, the sentence “I love street food.” gives six training samples, as shown in Table 1-1."
+    ],
+    "source_books": [
+      "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Chapter 1, Page 7)"
+    ]
   },
   {
-      "id": "f04",
-      "query": "How does KNeighborsClassifier determine the class of a query point?",
-      "ideal_context": ["Neighbors-based classification is a type of instance-based or non-generalizing learning. Classification is computed from a simple majority vote of the nearest neighbors of each point: a query point is assigned the data class which has the most representatives within the nearest neighbors of the point."],
-      "source": "https://scikit-learn.org/stable/modules/neighbors.html"
+    "id": "f004",
+    "query": "what is the mathematical difference between generative modeling and discriminative modeling?",
+    "ideal_context": [
+      "When performing discriminative modeling, each observation in the training data has a label. For a binary classification problem such as our artist discriminator, Van Gogh paintings would be labeled 1 and non–Van Gogh paintings labeled 0. Our model then learns how to discriminate between these two groups and outputs the probability that a new observation has label 1—i.e., that it was painted by Van Gogh. In contrast, generative modeling doesn’t require the dataset to be labeled because it concerns itself with generating entirely new images, rather than trying to predict a label of a given image.",
+      "Let’s define these types of modeling formally, using mathematical notation:\nDiscriminative modeling estimates p(y|x).\nThat is, discriminative modeling aims to model the probability of a label y given some observation x.\nGenerative modeling estimates p(x).\nThat is, generative modeling aims to model the probability of observing an observation x. Sampling from this distribution allows us to generate new observations."
+    ],
+    "source_books": [
+      "Generative Deep Learning (2nd Edition) by David Foster (Chapter 1, Pages 5-6)"
+    ]
   },
   {
-      "id": "f05",
-      "query": "What is the main idea behind K-Means clustering?",
-      "ideal_context": ["K-Means clustering partitions samples into a specified number of clusters by assigning samples to clusters and iteratively updating the cluster centers so that samples are associated with their nearest centroid."],
-      "source": "https://scikit-learn.org/stable/modules/clustering.html"
+    "id": "f005",
+    "query": "what are the desirable properties of a generative model in the generative modeling framework?",
+    "ideal_context": [
+      "The Generative Modeling Framework\n• We have a dataset of observations X.\n• We assume that the observations have been generated according to some unknown distribution, p_data.\n• We want to build a generative model p_model that mimics p_data. If we achieve this goal, we can sample from p_model to generate observations that appear to have been drawn from p_data.\n• Therefore, the desirable properties of p_model are:",
+      "Accuracy\nIf p_model is high for a generated observation, it should look like it has been drawn from p_data. If p_model is low for a generated observation, it should not look like it has been drawn from p_data.\nGeneration\nIt should be possible to easily sample a new observation from p_model.\nRepresentation\nIt should be possible to understand how different high-level features in the data are represented by p_model."
+    ],
+    "source_books": [
+      "Generative Deep Learning (2nd Edition) by David Foster (Chapter 1, Pages 10-11)"
+    ]
   },
   {
-      "id": "f06",
-      "query": "What does PCA do to input data?",
-      "ideal_context": ["Principal component analysis is a linear dimensionality reduction method using Singular Value Decomposition of the data to project it to a lower dimensional space. The input data is centered but not scaled for each feature before applying the SVD."],
-      "source": "https://scikit-learn.org/stable/modules/decomposition.html"
+    "id": "f006",
+    "query": "what is representation learning and how does a latent space help generate new data?",
+    "ideal_context": [
+      "This is the core idea behind representation learning. Instead of trying to model the high-dimensional sample space directly, we describe each observation in the training set using some lower-dimensional latent space and then learn a mapping function that can take a point in the latent space and map it to a point in the original domain. In other words, each point in the latent space is a representation of some high-dimensional observation.",
+      "One of the benefits of training models that utilize a latent space is that we can perform operations that affect high-level properties of the image by manipulating its representation vector within the more manageable latent space. For example, it is not obvious how to adjust the shading of every single pixel to make an image of a biscuit tin taller. However, in the latent space, it’s simply a case of increasing the height latent dimension, then applying the mapping function to return to the image domain."
+    ],
+    "source_books": [
+      "Generative Deep Learning (2nd Edition) by David Foster (Chapter 1, Pages 13-14)"
+    ]
   },
   {
-      "id": "f07",
-      "query": "How does StandardScaler transform a feature?",
-      "ideal_context": ["StandardScaler standardizes features by removing the mean and scaling to unit variance. The standard score of a sample x is calculated as z = (x - u) / s, where u is the mean of the training samples and s is the standard deviation."],
-      "source": "https://scikit-learn.org/stable/modules/preprocessing.html"
+    "id": "f007",
+    "query": "what is the main flaw of bag-of-words and how does word2vec solve it?",
+    "ideal_context": [
+      "Bag-of-words, although an elegant approach, has a flaw. It considers language to be nothing more than an almost literal bag of words and ignores the semantic nature, or meaning, of text.\nReleased in 2013, word2vec was one of the first successful attempts at capturing the meaning of text in embeddings. Embeddings are vector representations of data that attempt to capture its meaning. To do so, word2vec learns semantic representations of words by training on vast amounts of textual data, like the entirety of Wikipedia.",
+      "Using these neural networks, word2vec generates word embeddings by looking at which other words they tend to appear next to in a given sentence. We start by assigning every word in our vocabulary with a vector embedding, say of 50 values for each word initialized with random values. Then in every training step, as illustrated in Figure 1-7, we take pairs of words from the training data and a model attempts to predict whether or not they are likely to be neighbors in a sentence. During this training process, word2vec learns the relationship between words and distills that information into the embedding. If the two words tend to have the same neighbors, their embeddings will be closer to one another and vice versa."
+    ],
+    "source_books": [
+      "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Chapter 1, Pages 28-29)"
+    ]
   },
   {
-      "id": "f08",
-      "query": "What strategies can SimpleImputer use to replace missing values?",
-      "ideal_context": ["Missing values can be replaced by the mean, the median or the most frequent value using the basic SimpleImputer."],
-      "source": "https://scikit-learn.org/stable/modules/impute.html"
+    "id": "f008",
+    "query": "how does self-attention in a transformer encoder improve upon older RNN attention?",
+    "ideal_context": [
+      "The Transformer architecture replaces recurrence with self-attention, allowing parallelized training which speeds up the process compared to sequential RNNs. Full context details are available in Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Chapter 1, Pages 37, 39)."
+    ],
+    "source_books": [
+      "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Chapter 1, Pages 37, 39)"
+    ]
   },
   {
-      "id": "f09",
-      "query": "Why should a model not be evaluated on the same data used for learning its parameters?",
-      "ideal_context": ["Learning the parameters of a prediction function and testing it on the same data is a methodological mistake: a model that would just repeat the labels of the samples that it has just seen would have a perfect score but would fail to predict anything useful on yet-unseen data. This situation is called overfitting."],
-      "source": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    "id": "f009",
+    "query": "what is the [CLS] token in BERT used for?",
+    "ideal_context": [
+      "BERT is an encoder-only model that utilizes an extra [CLS] (classification) token as an aggregate representation of the entire input sequence, commonly used as an embedding for fine-tuning classification tasks. Full context details are available in Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Chapter 1, Pages 42-43)."
+    ],
+    "source_books": [
+      "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Chapter 1, Pages 42-43)"
+    ]
   },
   {
-      "id": "f10",
-      "query": "What does GridSearchCV do?",
-      "ideal_context": ["GridSearchCV performs an exhaustive search over specified parameter values for an estimator. The parameters of the estimator are optimized by cross-validated grid-search over a parameter grid."],
-      "source": "https://scikit-learn.org/stable/modules/grid_search.html"
+    "id": "f010",
+    "query": "what is the formal definition of machine learning according to Tom Mitchell?",
+    "ideal_context": [
+      "Tom Mitchell (1997) formally defines machine learning as: a computer program that learns from experience E with respect to task T and performance measure P, if its performance on T improves with E. Full context details are available in Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Page 4)."
+    ],
+    "source_books": [
+      "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Page 4)"
+    ]
   },
   {
-      "id": "f11",
-      "query": "What does the scoring parameter control during model evaluation?",
-      "ideal_context": ["Model selection and evaluation tools that internally use cross-validation take a scoring parameter that controls what metric they apply to the estimators evaluated. It can be None, a string name for a common metric, or a callable for a more complex metric."],
-      "source": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    "id": "f011",
+    "query": "what are the main categories of machine learning systems based on supervision?",
+    "ideal_context": [
+      "Machine learning systems are categorized by supervision type into four main groups: supervised learning (using labeled data), unsupervised learning (unlabeled data), semisupervised learning (partially labeled data), and reinforcement learning (an agent learning via environmental rewards/penalties). Full context details are available in Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Pages 8, 10, 13-14)."
+    ],
+    "source_books": [
+      "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Pages 8, 10, 13-14)"
+    ]
   },
   {
-      "id": "f12",
-      "query": "What is the difference between a distance metric and a kernel in scikit-learn?",
-      "ideal_context": ["Distance metrics are functions that measure dissimilarity between objects, where smaller distances indicate greater similarity. Kernels are measures of similarity, where a larger kernel value indicates that two objects are considered more similar."],
-      "source": "https://scikit-learn.org/stable/modules/metrics.html"
+    "id": "f012",
+    "query": "what is the difference between anomaly detection and novelty detection?",
+    "ideal_context": [
+      "While both spot unusual patterns, novelty detection algorithms are trained exclusively on normal data, whereas anomaly detection algorithms are more tolerant and can handle a small percentage of outliers in the training set. Full context details are available in Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Pages 12-13)."
+    ],
+    "source_books": [
+      "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Chapter 1, Pages 12-13)"
+    ]
   },
   {
-      "id": "f13",
-      "query": "What kinds of dataset interfaces are provided by scikit-learn?",
-      "ideal_context": ["There are three main kinds of dataset interfaces: dataset loaders, dataset fetchers, and dataset generation functions. Loaders provide small standard datasets, fetchers download and load larger real-world datasets, and generation functions create controlled synthetic datasets."],
-      "source": "https://scikit-learn.org/stable/datasets.html"
+    "id": "f013",
+    "query": "why does the final hidden state in an RNN encoder-decoder create an information bottleneck?",
+    "ideal_context": [
+      "In standard RNN encoder-decoders, the final hidden state must compress the entire input sequence into a single fixed representation for the decoder, risking loss of early sequence information over long texts. Full context details are available in Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 4)."
+    ],
+    "source_books": [
+      "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 4)"
+    ]
   },
   {
-      "id": "f14",
-      "query": "Why might someone choose skops.io instead of pickle for model persistence?",
-      "ideal_context": ["skops.io is more secure than pickle-based formats because its contents can be partly validated without loading. It avoids using pickle and only loads files which have types and references to functions that are trusted by default or by the user. Unlike pickle-based persistence solutions, loading a skops.io file does not automatically allow arbitrary code execution."],
-      "source": "https://scikit-learn.org/stable/model_persistence.html"
+    "id": "f014",
+    "query": "how does the ULMFiT transfer learning framework work in NLP?",
+    "ideal_context": [
+      "ULMFiT operates in three sequential phases: general language model pretraining on a large corpus, domain adaptation to the target corpus via language modeling, and task-specific fine-tuning with an added classification layer. Full context details are available in Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 8)."
+    ],
+    "source_books": [
+      "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 8)"
+    ]
   },
   {
-      "id": "f15",
-      "query": "What is data leakage and how can a scikit-learn Pipeline help prevent it?",
-      "ideal_context": ["Data leakage occurs when information that would not be available at prediction time is used when building the model. This results in overly optimistic performance estimates. A scikit-learn Pipeline is a great way to prevent data leakage because it ensures that the appropriate preprocessing is performed on the correct data subset and is particularly useful in cross-validation and hyper-parameter tuning."],
-      "source": "https://scikit-learn.org/stable/common_pitfalls.html"
+    "id": "f015",
+    "query": "how does Hugging Face Datasets handle datasets that are too big to fit in RAM?",
+    "ideal_context": [
+      "Hugging Face Datasets bypasses RAM limitations by utilizing memory mapping, which stores file contents in virtual memory to allow efficient access and multi-process handling without loading everything into physical memory. Full context details are available in Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 18)."
+    ],
+    "source_books": [
+      "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Chapter 1, Page 18)"
+    ]
   }
 ]

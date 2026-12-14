@@ -32,7 +32,7 @@ class RagPipeline:
 if __name__ == "__main__":
 
     rag = RagPipeline()
-    result = rag.invoke("What is the difference between Ridge and Lasso regularization?")
+    result = rag.invoke("What is Supervised Learning?")
     print("QUERY:  ", result["query"])
     print("ANSWER: ", result["answer"])
     print("\nCONTEXT CHUNKS:")

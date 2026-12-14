@@ -5,8 +5,7 @@ import os
 from dotenv import load_dotenv
 
 from deepeval import evaluate
-from deepeval.evaluate import AsyncConfig
-from deepeval.models import OpenAIModel
+from deepeval.models import GeminiModel
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 from deepeval.metrics import GEval
 from deepeval.metrics.g_eval import Rubric
@@ -17,14 +16,9 @@ from src.rag_pipeline import RagPipeline
 from evals.harness import load_goldens, summarize_by_metric, print_summary
 
 GOLDEN_PATH = "goldens/correctness_goldens.json"
-JUDGE_MODEL = OpenAIModel(model="openai/gpt-oss-120b",
-                          base_url="https://www.zerolimitai.com/api/v1",
-                          api_key=os.getenv("ZEROLIMIT_API_KEY"),
+JUDGE_MODEL = GeminiModel(model="gemini-3.5-flash-lite",
+                          api_key=os.getenv("GEMINI_API_KEY"),
                           temperature=0)
-# JUDGE_MODEL = OpenAIModel(model="nvidia/nemotron-3-super-120b-a12b",
-#                           base_url="https://integrate.api.nvidia.com/v1",
-#                           api_key=os.getenv("NVIDIA_API_KEY"),
-#                           temperature=0)
 THRESHOLD = 0.7
 
 
@@ -194,8 +188,7 @@ def run(rag):
         metrics=[
             correctness,
             completeness,
-        ],
-        async_config=AsyncConfig(max_concurrent=3)
+        ]
     )
 
     return summarize_by_metric(result)

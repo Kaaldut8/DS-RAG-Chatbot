@@ -1,92 +1,92 @@
 [
   {
-    "id": "SK001",
-    "question": "What is the main idea behind linear regression in scikit-learn?",
-    "ideal_answer": "Linear regression models the relationship between the target and input features as a linear combination of the features. In scikit-learn, LinearRegression fits the coefficients by minimizing the residual sum of squares between the observed targets and the predictions.",
-    "source_session": "scikit-learn — Linear Models"
+    "id": "C001",
+    "question": "why do language models use tokens instead of full words or individual characters?",
+    "ideal_answer": "Language models use tokens because they strike a balance between efficiency and meaning. Unlike characters, tokens break words into meaningful sub-components (like splitting 'cooking' into 'cook' and 'ing'). Unlike full words, there are far fewer unique tokens than unique words, which keeps the model's vocabulary smaller and more efficient. Tokens also help models handle unknown or made-up words by breaking them into recognizable pieces.",
+    "source_book": "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Ch. 1, p. 4)"
   },
   {
-    "id": "SK002",
-    "question": "What is the difference between Ridge regression and ordinary least squares regression?",
-    "ideal_answer": "Ridge regression adds an L2 regularization penalty to the ordinary least squares objective. This penalizes large coefficient values and can help reduce overfitting, whereas ordinary least squares minimizes the residual sum of squares without an L2 penalty.",
-    "source_session": "scikit-learn — Linear Models"
+    "id": "C002",
+    "question": "what is the difference between a masked language model and an autoregressive language model?",
+    "ideal_answer": "A masked language model predicts missing tokens anywhere in a sequence using context from both before and after the blank, making it well-suited for non-generative tasks like sentiment analysis or text classification. An autoregressive language model predicts only the next token in a sequence using preceding tokens, allowing it to generate text continuously one token at a time.",
+    "source_book": "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Ch. 1, pp. 4-5)"
   },
   {
-    "id": "SK003",
-    "question": "What is the purpose of Lasso regression?",
-    "ideal_answer": "Lasso regression adds an L1 regularization penalty to the linear regression objective. The L1 penalty can drive some coefficients exactly to zero, which makes Lasso useful for obtaining sparse models and performing feature selection.",
-    "source_session": "scikit-learn — Linear Models"
+    "id": "C003",
+    "question": "how does self-supervision solve the data labeling bottleneck for language models?",
+    "ideal_answer": "Manual data labeling is expensive and slow at scale. Self-supervision removes the need for human-annotated labels by inferring labels directly from the raw input data. In language modeling, each sentence automatically provides both the input context and the target tokens to predict, allowing models to train on massive unlabeled text corpora.",
+    "source_book": "AI Engineering: Building Applications with Foundation Models by Chip Huyen (Ch. 1, p. 7)"
   },
   {
-    "id": "SK004",
-    "question": "What is the key difference between classification and regression for support vector machines?",
-    "ideal_answer": "Support vector classification is used to predict discrete class labels, while support vector regression is used to predict continuous target values. Both use the support vector machine framework but optimize objectives appropriate to their respective tasks.",
-    "source_session": "scikit-learn — Support Vector Machines"
+    "id": "C004",
+    "question": "what is the difference between discriminative modeling and generative modeling?",
+    "ideal_answer": "Discriminative modeling estimates the conditional probability p(y|x), learning to predict a label y given an observation x using labeled training data. Generative modeling estimates p(x), learning the underlying probability distribution of the observations themselves without needing labels so it can sample and generate entirely new data.",
+    "source_book": "Generative Deep Learning (2nd Edition) by David Foster (Ch. 1, pp. 5-6)"
   },
   {
-    "id": "SK005",
-    "question": "Why is feature scaling important when using support vector machines?",
-    "ideal_answer": "Support vector machine methods are sensitive to the scale of the input features. Features with much larger numerical ranges can dominate the optimization and distance calculations, so scaling features to comparable ranges is often important for obtaining good performance.",
-    "source_session": "scikit-learn — Support Vector Machines"
+    "id": "C005",
+    "question": "what are the three desirable properties of a generative model in the generative modeling framework?",
+    "ideal_answer": "A good generative model should have three properties: accuracy, meaning generated samples with high model probability look like they come from the true data distribution; generation, meaning it is easy to sample new observations from the model; and representation, meaning high-level features in the data are clearly captured and understandable within the model.",
+    "source_book": "Generative Deep Learning (2nd Edition) by David Foster (Ch. 1, pp. 10-11)"
   },
   {
-    "id": "SK006",
-    "question": "What is the purpose of stochastic gradient descent in scikit-learn?",
-    "ideal_answer": "Stochastic gradient descent provides an efficient optimization approach for fitting linear models, especially on large datasets. Instead of computing the gradient over the entire training set for every update, it uses individual samples or small subsets to perform iterative updates.",
-    "source_session": "scikit-learn — Stochastic Gradient Descent"
+    "id": "C006",
+    "question": "what is representation learning and why do generative models use a latent space?",
+    "ideal_answer": "Representation learning describes high-dimensional observations using a simpler, lower-dimensional latent space alongside a mapping function that converts latent points back into the original data domain. Using a latent space makes it much easier to sample valid new data and manipulate high-level attributes directly without having to edit raw, low-level features like individual pixels.",
+    "source_book": "Generative Deep Learning (2nd Edition) by David Foster (Ch. 1, pp. 12-14)"
   },
   {
-    "id": "SK007",
-    "question": "How does k-nearest neighbors classification make a prediction?",
-    "ideal_answer": "A k-nearest neighbors classifier identifies the k training samples that are closest to a new sample according to the chosen distance metric and predicts its class based on the classes of those neighbors, typically using a majority vote.",
-    "source_session": "scikit-learn — Nearest Neighbors"
+    "id": "C007",
+    "question": "what was wrong with bag-of-words and how did word2vec improve on it?",
+    "ideal_answer": "Bag-of-words treats text purely as an unordered count of words and completely ignores semantic meaning. Word2vec solved this by training neural networks on large text corpora to predict neighboring words, producing dense vector embeddings where words with similar meanings and contexts are positioned close together in vector space.",
+    "source_book": "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Ch. 1, pp. 28-31)"
   },
   {
-    "id": "SK008",
-    "question": "What is the main idea behind Gaussian process regression?",
-    "ideal_answer": "Gaussian process regression places a probabilistic model over functions and uses the observed training data to obtain a posterior distribution over possible functions. Predictions therefore provide both an estimated mean and uncertainty information.",
-    "source_session": "scikit-learn — Gaussian Processes"
+    "id": "C008",
+    "question": "how does self-attention in a transformer improve upon older RNN attention?",
+    "ideal_answer": "Older RNN attention mechanisms processed text sequentially one token at a time, preventing parallel training. Self-attention in a Transformer removes recurrence and attends to all positions across a sequence simultaneously in both directions, enabling parallelized training and stronger context representation.",
+    "source_book": "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Ch. 1, pp. 37, 39-40)"
   },
   {
-    "id": "SK009",
-    "question": "What is the purpose of Naive Bayes classifiers?",
-    "ideal_answer": "Naive Bayes classifiers apply Bayes' theorem with a simplifying assumption that features are conditionally independent given the class. This makes them computationally efficient and useful for classification tasks, particularly when working with high-dimensional feature spaces.",
-    "source_session": "scikit-learn — Naive Bayes"
+    "id": "C009",
+    "question": "what is the [CLS] token in BERT used for?",
+    "ideal_answer": "In BERT, the [CLS] (classification) token is a special token added to the start of the input sequence whose final output vector serves as a single aggregate representation of the entire input, typically used as the embedding for fine-tuning classification tasks.",
+    "source_book": "Hands-On Large Language Models by Jay Alammar and Maarten Grootendorst (Ch. 1, p. 43)"
   },
   {
-    "id": "SK010",
-    "question": "How does a decision tree make predictions?",
-    "ideal_answer": "A decision tree recursively partitions the feature space using decision rules based on feature values. For classification, the resulting leaf determines the predicted class, while for regression the leaf provides a predicted numerical value.",
-    "source_session": "scikit-learn — Decision Trees"
+    "id": "C010",
+    "question": "what is Tom Mitchell's formal definition of machine learning?",
+    "ideal_answer": "Tom Mitchell defines machine learning by stating that a computer program learns from experience E with respect to some task T and performance measure P, if its performance on T, as measured by P, improves with experience E.",
+    "source_book": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Ch. 1, p. 4)"
   },
   {
-    "id": "SK011",
-    "question": "Why can an ensemble of decision trees perform better than a single decision tree?",
-    "ideal_answer": "An ensemble combines predictions from multiple decision trees, allowing the overall model to reduce some of the weaknesses of an individual tree. Different ensemble methods use strategies such as averaging, randomization, or sequentially correcting errors to improve predictive performance and generalization.",
-    "source_session": "scikit-learn — Ensemble Methods"
+    "id": "C011",
+    "question": "what are the four main categories of machine learning systems based on supervision?",
+    "ideal_answer": "Based on training supervision, machine learning systems fall into four categories: supervised learning (trained on labeled data), unsupervised learning (trained on unlabeled data), semisupervised learning (trained on mostly unlabeled data with a small labeled subset), and reinforcement learning (an agent learning a policy through environmental rewards and penalties).",
+    "source_book": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Ch. 1, pp. 8, 10, 13-14)"
   },
   {
-    "id": "SK012",
-    "question": "What is the purpose of feature selection in machine learning?",
-    "ideal_answer": "Feature selection identifies a subset of the available features that are useful for predicting the target. Removing irrelevant or redundant features can simplify the model, reduce computational cost, and potentially improve generalization.",
-    "source_session": "scikit-learn — Feature Selection"
+    "id": "C012",
+    "question": "what is the difference between anomaly detection and novelty detection?",
+    "ideal_answer": "Both tasks detect unusual instances, but novelty detection algorithms require a completely clean training set containing only normal instances, whereas anomaly detection algorithms are more tolerant and can still learn normal patterns even when the training data contains a small percentage of outliers.",
+    "source_book": "Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (2nd Edition) by Aurélien Géron (Ch. 1, pp. 12-13)"
   },
   {
-    "id": "SK013",
-    "question": "What is the purpose of calibration for a classification model?",
-    "ideal_answer": "Calibration assesses or adjusts whether a classifier's predicted probabilities correspond well to the actual frequency of outcomes. A well-calibrated classifier producing a probability such as 0.8 should correspond to an outcome occurring approximately 80 percent of the time among similarly predicted samples.",
-    "source_session": "scikit-learn — Probability Calibration"
+    "id": "C013",
+    "question": "why did the final hidden state in an RNN encoder-decoder create an information bottleneck?",
+    "ideal_answer": "In an RNN encoder-decoder, the encoder compresses the entire input sequence into a single fixed-length vector—its final hidden state—which is the only input passed to the decoder. For long sequences, compressing everything into one vector causes information from the beginning of the sequence to be lost.",
+    "source_book": "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Ch. 1, pp. 3-4)"
   },
   {
-    "id": "SK014",
-    "question": "Why are cross-validation and model selection useful when training a machine learning model?",
-    "ideal_answer": "Cross-validation evaluates a model across multiple train-validation splits instead of relying on a single split. This provides a more reliable estimate of generalization performance and can be used to compare models or tune hyperparameters while reducing dependence on one particular train-test partition.",
-    "source_session": "scikit-learn — Cross-Validation and Model Selection"
+    "id": "C014",
+    "question": "what are the three stages of transfer learning in ULMFiT?",
+    "ideal_answer": "ULMFiT works in three stages: pretraining a language model on a massive unlabeled general corpus like Wikipedia to predict the next word; domain adaptation, which continues next-word prediction on an unlabeled target-domain corpus; and fine-tuning, which adds a task-specific classification layer and trains on labeled target data.",
+    "source_book": "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Ch. 1, p. 8)"
   },
   {
-    "id": "SK015",
-    "question": "What is the purpose of semi-supervised learning in scikit-learn?",
-    "ideal_answer": "Semi-supervised learning is useful when only part of the available training data has labels. It combines labeled and unlabeled examples so that the unlabeled data can contribute information to the learning process, which can be useful when obtaining labels is expensive.",
-    "source_session": "scikit-learn — Semi-Supervised Learning"
+    "id": "C015",
+    "question": "how does Hugging Face Datasets handle datasets that are too large to fit in RAM?",
+    "ideal_answer": "Hugging Face Datasets avoids RAM limitations through memory mapping, which stores dataset files in virtual memory rather than loading the entire file into physical RAM at once while enabling efficient multi-process access.",
+    "source_book": "Natural Language Processing with Transformers (Revised Edition) by Lewis Tunstall, Leandro von Werra, and Thomas Wolf (Ch. 1, p. 18)"
   }
 ]
